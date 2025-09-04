@@ -5,34 +5,17 @@ import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 
 import { useState } from 'react';
-import { useEffect } from 'react';
-
-function useRouter() {
-    const [path, setPath] = useState<string>(window.location.pathname)
-    useEffect(() => {
-        const onPop = () => setPath(window.location.pathname)
-        window.addEventListener('popstate', onPop)
-        return () => window.removeEventListener('popstate', onPop)
-    }, [])
-    const push = (to: string) => {
-        if (to !== window.location.pathname) {
-            window.history.pushState({}, '', to)
-            setPath(to)
-        }
-    }
-    return { path, push }
-}
-
-
+import { Link } from 'react-router-dom';
 
 function Documentation() {
     const [darkMode, setDarkMode] = useState(false);
-    const router = useRouter();
 
     return (
         <div className={darkMode ? `${styles.main} ${styles.dark}` : styles.main}>
             <div className={styles.header}>
-                <img src={darkMode ? "/logo-dark.png" : "/logo.png"} alt="Logo Git Journey" className={styles.logo} />
+                <Link to={'/'}>
+                    <img src={darkMode ? "/logo-dark.png" : "/logo.png"} alt="Logo Git Journey" className={styles.logo} />
+                </Link>
                 <button className={styles.modeBtn} onClick={() => setDarkMode((d) => !d)}>
                     {darkMode ? <LightModeIcon /> : <DarkModeIcon />}
                 </button>
@@ -139,12 +122,9 @@ function Documentation() {
                 </CustomAccordion>
 
                 <div className={styles.actions}>
-                    <button
-                        className={styles.examplesBtn}
-                        onClick={() => router.push('/practical-examples')}
-                    >
+                    <Link to="/practical-examples" className={styles.examplesBtn}>
                         Exemplos práticos
-                    </button>
+                    </Link>
                 </div>
             </div>
         </div>

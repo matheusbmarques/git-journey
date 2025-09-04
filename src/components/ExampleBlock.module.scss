@@ -1,0 +1,35 @@
+$light: #FFFFFF;
+
+.example {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+
+
+    h2 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+    .exampleItem {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px;
+        max-width: 610px;
+        max-height: 210px;
+
+        background-color: rgba(0, 0, 0, 0.9);
+        border-radius: 6px;
+        color: $light;
+        font-family: 'Inconsolata';
+        font-size: 14px;
+
+        @media screen and (max-width: 700px) {
+            max-width: 100%;
+            font-size: 12px;
+        }
+    }
+}

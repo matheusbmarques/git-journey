@@ -1,20 +1,180 @@
 $bgLight: #FBFBFB;
+$lightBorder: #EAEAEA;
 $light: #FFFFFF;
 $dark: #333333;
+$primary: #F05133;
+
+$yellow: #E9950C;
+$green: #00A67D;
+$greyLight: #D9D9D9;
+$grey: #8C8C8C;
+
+$bgLightDark: #1C1C1C;
+$lightBorderDark: #2A2A2A;
+$lightDark: #121212;
+$darkDark: #FBFBFB;
+
 
 .main {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   min-height: 100vh;
   width: 100vw;
   max-width: 100vw;
   color: $dark;
-  text-align: center;
   background-color: $bgLight;
 
-//   .header {
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
 
-//   }
+    @media screen and (max-width: 700px) {
+      padding: 20px;
+    }
+
+    .logo {
+      width: 250px;
+    }
+
+    .modeBtn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: $primary;
+      cursor: pointer;
+      border: 4px solid rgba(234, 234, 234, 0.2);
+      border-radius: 12px;
+      padding: 10px;
+
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(30px);
+      background-image: linear-gradient(135deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.0));
+      transition: all 0.3s ease;
+
+      &:hover {
+        border: 4px solid rgba(240, 81, 51, 0.1);
+        background: rgba(240, 81, 51, 1);
+        color: $light;
+        transition: all 0.3s ease;
+      }
+    }
+  }
+
+  .content {
+    background-color: $light;
+    border: 2px solid $lightBorder;
+    border-radius: 8px;
+    margin: 50px;
+    padding: 35px;
+    gap: 20px;
+
+    @media screen and (max-width: 700px) {
+      margin: 50px 20px;
+      padding: 20px;
+    }
+
+    .divider {
+      border-color: $lightBorder !important;
+    }
+
+    .blocksGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      @media screen and (min-width: 1600px) {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      @media screen and (max-width: 700px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .comment {
+      color: $grey;
+      margin: 0;
+    }
+
+    .code {
+      margin: 0;
+      color: $greyLight;
+
+      .yellow {
+        color: $yellow;
+      }
+
+      .green {
+        color: $green;
+      }
+    }
+
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 30px;
+
+      .examplesBtn {
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        padding: 24px 64px;
+        font-size: 16px;
+        font-weight: 600;
+        background-color: $primary;
+        color: $light;
+        transition: all 0.3s ease;
+        text-decoration: none;
+
+        @media screen and (max-width: 700px) {
+          padding: 16px 32px;
+          font-size: 14px;
+        }
+
+        &:hover {
+          background-color: $light;
+          color: $primary;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+          transition: all 0.3s ease;
+        }
+      }
+    }
+  }
+}
+
+.dark {
+  color: $darkDark;
+  background-color: $bgLightDark;
+
+  .header {
+    .modeBtn {
+      color: $primary;
+      border: 4px solid rgba(42, 42, 42, 0.2);
+      background: rgba(18, 18, 18, 0.2);
+      background-image: linear-gradient(135deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.0));
+
+      &:hover {
+        border: 4px solid rgba(240, 81, 51, 0.1);
+        background: rgba(240, 81, 51, 1);
+        color: $light;
+      }
+    }
+  }
+
+  .content {
+    background-color: $lightDark;
+    border: 2px solid $lightBorderDark;
+    color: $darkDark;
+
+    .divider {
+      border-color: $lightBorderDark !important;
+    }
+  }
 }

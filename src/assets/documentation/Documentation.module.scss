@@ -25,6 +25,10 @@ $darkDark: #FBFBFB;
         justify-content: space-between;
         padding: 50px;
 
+        @media screen and (max-width: 700px) {
+            padding: 20px;
+        }
+
         .logo {
             width: 250px;
         }
@@ -64,6 +68,11 @@ $darkDark: #FBFBFB;
         padding: 35px;
         gap: 20px;
 
+        @media screen and (max-width: 700px) {
+            margin: 50px 20px;
+            padding: 20px;
+        }
+
         .divider {
             border-color: $lightBorder !important;
         }
@@ -83,10 +92,17 @@ $darkDark: #FBFBFB;
                 background-color: $primary;
                 color: $light;
                 transition: all 0.3s ease;
+                text-decoration: none;
+
+                @media screen and (max-width: 700px) {
+                    padding: 16px 32px;
+                    font-size: 14px;
+                }
 
                 &:hover {
                     background-color: $light;
                     color: $primary;
+                    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
                     transition: all 0.3s ease;
                 }
             }
