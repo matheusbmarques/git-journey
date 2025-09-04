@@ -1,0 +1,48 @@
+$border: #EAEAEA;
+$background: #F9F9F9;
+$light: #FFFFFF; 
+$titleColor: #333333;
+$textColor: #444444;
+
+.accordion {
+    margin-top: 20px;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 10px;
+
+    .title {
+        font-family: 'Lato';
+        font-weight: 600;
+        font-size: 18px;
+                color: #333333;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+    }
+
+    .answers {
+        font-family: 'Lato';
+        font-weight: 400;
+        font-size: 16px;
+        overflow-y: hidden;
+        word-break: break-word;
+                color: #444444;
+    }
+}
+
+.dark .accordion {
+    .title {
+        color: #FFFFFF !important;
+        svg {
+            color: #FFFFFF !important;
+        }
+    }
+    .answers {
+        color: $light !important;
+    }
+}
+
+:global(.MuiAccordion-root)::before {
+  opacity: 0 !important;
+  background: none !important;
+}
