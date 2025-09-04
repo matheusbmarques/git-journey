@@ -45,10 +45,12 @@ $light: #FFFFFF;
         rgba(255, 255, 255, 0.0));
 
     @media screen and (max-width: 700px) {
-      padding: 35px 20px;
+      width: 85%;
+      height: auto;
+      padding: 20px;
 
       .logo {
-        width: 400px;
+        width: 300px;
       }
     }
 
@@ -86,6 +88,10 @@ $light: #FFFFFF;
             margin: 0;
             font-weight: 600;
             font-size: 24px;
+
+            @media screen and (max-width: 700px) {
+              font-size: 20px;
+            }
           }
         }
 
@@ -98,11 +104,19 @@ $light: #FFFFFF;
           gap: 8px;
           border-radius: 6px;
 
+          @media screen and (max-width: 700px) {
+            padding: 8px;
+          }
+
           p {
             font-family: 'Inconsolata';
             margin: 0;
             font-size: 16px;
             color: #FFFFFF;
+
+            @media screen and (max-width: 700px) {
+              font-size: 12px;
+            }
           }
 
           span {

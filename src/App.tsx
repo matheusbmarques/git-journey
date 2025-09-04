@@ -7,6 +7,7 @@ import { Box, Button } from '@mui/material';
 import Documentation from './assets/documentation/documentation'
 import PracticalExamples from './assets/practical-examples/practical-examples'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import ScrollToTop from './components/ScrollToTop';
 
 function InfoCard(props: any) {
   const { icon, title, children, buttonText, to } = props
@@ -35,6 +36,7 @@ function InfoCard(props: any) {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={
 

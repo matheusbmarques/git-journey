@@ -9,7 +9,9 @@ import { Link } from 'react-router-dom';
 import ExampleBlock from '../../components/ExampleBlock';
 
 function PracticalExamples() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem('darkMode') === 'true';
+  });
 
   const examples = [
     {
@@ -80,13 +82,23 @@ function PracticalExamples() {
     },
   ];
 
+  function toggleDarkMode() {
+    setDarkMode((prev) => {
+      const next = !prev;
+      localStorage.setItem('darkMode', next ? 'true' : 'false');
+      return next;
+    });
+  }
+
   return (
     <div className={darkMode ? `${styles.main} ${styles.dark}` : styles.main}>
       <div className={styles.header}>
         <Link to={'/'}>
           <img src={darkMode ? "/logo-dark.png" : "/logo.png"} alt="Logo Git Journey" className={styles.logo} />
         </Link>
-        <button className={styles.modeBtn} onClick={() => setDarkMode((d) => !d)}>
+        <button
+          className={styles.modeBtn}
+          onClick={toggleDarkMode}>
           {darkMode ? <LightModeIcon /> : <DarkModeIcon />}
         </button>
       </div>
